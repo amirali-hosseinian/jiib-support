@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>App health · JIIB</title>
+<link rel="icon" href="/icon.png"><link rel="stylesheet" href="/health.css">
+<script defer src="/public-config.js"></script><script defer src="/health.js"></script>
+</head><body>
+<header><div class="wrap row"><div class="brand"><img src="/icon.png" alt="">JIIB <span>App health</span></div>
+<button hidden id="exit">Sign out</button><small id="access">Private dashboard</small></div></header>
+<main class="wrap">
+<section id="gate">
+<div class="art"><div class="micro">JIIB &nbsp; / &nbsp; OPERATIONS</div><h1>App health</h1><p>Track usage, signups and service availability in one place.</p>
+<svg viewBox="0 0 540 260" aria-hidden="true"><g id="waves"></g><path d="M0 148H135L170 115 205 180 259 36 306 210 350 115 381 148H540" stroke="#dcf889" stroke-width="4" stroke-linejoin="round" fill="none"/><circle cx="381" cy="148" r="13" fill="#dbff85" opacity=".22"/><circle cx="381" cy="148" r="6" fill="#dbff85"/></svg></div>
+<form id="login" method="post">
+<h2>Sign in</h2><p>Use your authorized JIIB account.</p>
+<label>Email address<input name="email" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Your JIIB password"></label>
+<button id="enter" disabled>Open dashboard <span>→</span></button>
+<div role="alert" id="error"></div><a href="https://jiib.site/resetpassword">Forgot password?</a>
+<noscript>Enable JavaScript to sign in.</noscript>
+</form></section>
+<section id="board" hidden>
+<div class="row heading"><div><div class="micro">PRODUCTION &nbsp; / &nbsp; iOS</div><h1>App health</h1></div>
+<div class="tools"><small id="time"></small><button id="refresh">↻ &nbsp; Refresh</button></div></div>
+<div role="status" id="notice"></div>
+<div id="metrics"></div>
+<div class="grid">
+<article><div class="row"><h2>Daily activity</h2><div id="ranges"><button data-days="7" aria-pressed="true">7D</button><button data-days="14">14D</button><button data-days="30">30D</button></div></div>
+<div class="tabs"><button data-key="active" aria-pressed="true">Active users</button><button data-key="signups">Signups</button><button data-key="transactions">Transactions</button></div>
+<div id="plot"></div><div id="caption" class="row"></div></article>
+<article><div class="row"><h2>Service checks</h2><strong id="summary"></strong></div><div id="checks"></div><small>Round trips from this browser. Checks run every minute while this tab is visible.</small></article>
+<article><h2>Account setup</h2><p>Accounts that have reached each step</p><div id="setup"></div></article>
+<article><h2>Transactions</h2><div id="usage"></div></article>
+</div>
+<details><summary>How these numbers are calculated</summary>
+<p>Active users are distinct account owners with at least one synced, non-recurring transaction created in the period. SMS imports count. Opening JIIB or signing in alone does not count. An owner with multiple environments counts once.</p>
+<p>Periods use Tehran calendar days including today. Today is incomplete. Charts use creation time, so deleted records, sync delays and changes to existing accounts can affect history. Signups include test accounts. Transaction totals include recurring entries.</p>
+<p>Service checks measure availability now. They do not measure app crashes, background sync failures on individual phones, or email delivery.</p></details>
+<footer>JIIB · Production &nbsp; / &nbsp; Asia/Tehran <a href="https://appstoreconnect.apple.com/apps/6842415091" target="_blank" rel="noopener">App Store Connect ↗</a></footer>
+</section></main></body></html>
