@@ -2,7 +2,7 @@
 const get = id => document.getElementById(id)
 const requestForm = get('request')
 const changeForm = get('change')
-const address = 'https://www.jiib.site/resetpassword'
+const address = 'https://jiib.site/resetpassword'
 const storageKey = 'jiib.reset.verifier'
 const base64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)))
   .replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
