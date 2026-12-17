@@ -92,7 +92,7 @@ T = {
  "before":"Before you start",
  "before_items":["Install JIIB and add your card. Write the <b>Bank Name</b> in Persian exactly as it appears in the SMS, for example <code>بلو</code>.","In JIIB open <b>More → Bank SMS → Set Up Auto-Logging</b> to follow these steps inside the app.","Open the Shortcuts app on your iPhone (it’s pre-installed)."],
  "g":{
-  "phone-number":("Sender is a phone number","Your bank’s texts arrive from a phone number such as +98 21 …","phone","01-dashboard",[
+  "phone-number":("Sender is a phone number","Your bank’s texts arrive from a phone number such as +98 21 …","phone","path1-en",[
      ("Save the bank’s number","In Messages, open a bank text, tap the number at the top and choose <b>Add to Contacts</b>."),
      ("Open Automation","In Shortcuts, tap <b>Automation</b>, then <b>+</b> and choose <b>Message</b>."),
      ("Set the Sender","Tap <b>Sender</b>, pick the contact you just saved, and turn on <b>Run Immediately</b>."),
@@ -184,7 +184,7 @@ T = {
  "before":"قبل از شروع",
  "before_items":["جیب را نصب و کارتتان را اضافه کنید. <b>نام بانک</b> را فارسی و دقیقاً مثل پیامک بنویسید، مثلاً <code>بلو</code>.","در جیب به <b>بیشتر ← پیامک بانک ← راه‌اندازی ثبت خودکار</b> بروید تا همین مراحل را داخل اپ ببینید.","برنامهٔ Shortcuts (میان‌برها) را در آیفون باز کنید؛ از قبل نصب است."],
  "g":{
-  "phone-number":("فرستنده یک شماره است","پیامک‌های بانک شما از یک شماره مثل ‎+98 21 …‎ می‌آید.","phone","01-dashboard",[
+  "phone-number":("فرستنده یک شماره است","پیامک‌های بانک شما از یک شماره مثل ‎+98 21 …‎ می‌آید.","phone","g-chooser-fa",[
      ("شمارهٔ بانک را ذخیره کنید","در Messages یک پیامک بانک را باز کنید، روی شماره بالای صفحه بزنید و <b>Add to Contacts</b> را انتخاب کنید."),
      ("Automation را باز کنید","در Shortcuts روی <b>Automation</b> بزنید، بعد <b>+</b> و <b>Message</b> را انتخاب کنید."),
      ("فرستنده را تعیین کنید","روی <b>Sender</b> بزنید، مخاطبی که ذخیره کردید را انتخاب کنید و <b>Run Immediately</b> را روشن کنید."),
@@ -271,8 +271,9 @@ def store_btn(lang, cls="primary"):
 
 def home(lang):
     t = T[lang]
-    hero_img = "01-dashboard" if lang=="fa" else "90-english-dashboard"
-    popup = "16-category-popup"
+    pf = "" if lang=="fa" else "en-"
+    hero_img = pf+"01-dashboard"
+    popup = pf+"16-category-popup"
     hero = f'''<main id="main"><div class="wrap"><section class="hero" style_="">
 <div class="in"><div>
 <span class="eyebrow">{t['eyebrow']}</span>
@@ -292,7 +293,7 @@ def home(lang):
 <div class="step rv"><div class="n">{'۲' if lang=='fa' else '2'}</div><h3>{s[1][0]}</h3><p>{s[1][1]}</p><div class="mini m2"><div class="row">{t['m2'][0]}</div><div class="row"><span class="tagx">{t['m2'][1]}</span></div><div class="row sw"><span>{t['m2'][2]}</span><i class="tog"></i></div><span class="pill"><i></i>{t['m2'][3]}</span></div></div>
 <div class="step rv"><div class="n">{'۳' if lang=='fa' else '3'}</div><h3>{s[2][0]}</h3><p>{s[2][1]}</p><div class="mini m3"><div class="tx"><span class="amt"><small>{t['m3'][0]}</small><b>{t['m3'][1]}</b></span><small>{t['m3'][2]}</small></div><small class="pick">{t['m3'][3]}</small><div class="cats">{cats}</div></div></div>
 </div><p class="note rv">{t['how_note'].format(help=u(lang,'help'))}</p></div></section>'''
-    shots = "".join(f'<figure class="rv"><div class="phone"><img src="/assets/img/{i}.jpg" alt="{n}" loading="lazy" decoding="async"></div><figcaption>{n}<small>{d}</small></figcaption></figure>' for i,n,d in t["shots"])
+    shots = "".join(f'<figure class="rv"><div class="phone"><img src="/assets/img/{("" if lang=="fa" else "en-")+i}.jpg" alt="{n}" loading="lazy" decoding="async"></div><figcaption>{n}<small>{d}</small></figcaption></figure>' for i,n,d in t["shots"])
     show = f'<section id="screens"><div class="wrap"><div class="head rv"><h2>{t["show_h"]}</h2><p class="sub">{t["show_s"]}</p></div><div class="show">{shots}</div></div></section>'
     cards = "".join(f'<div class="card {c} rv"><div class="ic">{ic(k)}</div><h3>{h}</h3><p>{p}</p></div>' for k,h,p,c in t["feats"])
     feats = f'<section id="features"><div class="wrap"><div class="head rv"><div class="kicker">{t["feat_k"]}</div><h2>{t["feat_h"]}</h2></div><div class="grid">{cards}</div></div></section>'
