@@ -76,6 +76,7 @@ function showView(name,writeHash=true){
   }
   $('title').textContent=$('crumb').textContent=TITLES[name]
   document.title='JIIB · '+TITLES[name]
+  window.customersOpen=name==='customers'
   $('overview').hidden=name!=='overview'
   $('customers').hidden=name!=='customers'
   for(const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed',String(b.dataset.view===name))
