@@ -22,6 +22,11 @@ ICON = {
  "tg":'<path d="M21 4L3 11l6 2.2L18 7l-7.5 7.5V19l3-3.2L17.5 19z"/>',
  "tip":'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.900c.6.5 1 1.100 1 1.900V16h5v-.2c0-.8.4-1.400 1-1.900A6 6 0 0 0 12 3z"/>',
  "book":'<path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 23H20"/>',
+ "chev":'<path d="M9 5l7 7-7 7"/>',
+ "okay":'<path d="M5 12.5l4.500 4.500L19 7.500"/>',
+ "bank":'<path d="M3 10l9-6 9 6M5 10v8M9.500 10v8M14.500 10v8M19 10v8M3 20h18"/>',
+ "userplus":'<circle cx="10" cy="8" r="3.500"/><path d="M3.500 20c0-3.500 2.800-6 6.500-6M17 13v6M14 16h6"/>',
+ "copy":'<rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6.500A2.500 2.500 0 0 0 13.500 4H6.500A2.500 2.500 0 0 0 4 6.500v7A2.500 2.500 0 0 0 6.500 16H8"/>',
  "chk":'<path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/>',
  "apple": '<path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.800.9-.8 0-2-.9-3.300-.9C6 7.100 4.400 8.100 3.600 9.700c-1.800 3.100-.5 7.700 1.300 10.200.9 1.200 1.900 2.600 3.300 2.500 1.300-.1 1.800-.8 3.400-.8 1.500 0 2 .8 3.400.8 1.400 0 2.300-1.200 3.200-2.500 1-1.400 1.400-2.800 1.400-2.900-.1 0-2.700-1-2.700-4.400zM13.900 5.200c.7-.9 1.200-2.100 1.100-3.300-1 0-2.300.7-3 1.600-.7.800-1.200 2-1.100 3.200 1.200.1 2.300-.6 3-1.500z" fill="currentColor" stroke="none"/>',
 }
@@ -315,28 +320,129 @@ def home(lang):
     ld = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"JIIB","operatingSystem":"iOS","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://apps.apple.com/app/id6842415091","inLanguage":["en","fa"]}</script>'''
     return head(lang, t["home_title"], t["home_desc"], "") .replace("</head>", ld+"</head>") + header(lang,"",True) + hero + how + show + feats + banks + priv + faq + band + footer(lang)
 
+def glance(lang):
+    G = GS[lang]; ui = G["ui"]; rows = ""
+    for slug,en,fa,guide,word in BANKS:
+        nm = en if lang=="en" else fa
+        c = f'{G["glance_c"]}: <code>{word}</code>' if word else f'{G["glance_c"]}: {G["glance_d"]}'
+        extra = f'<span class="gb">{G["glance_blu"]}</span>' if slug=="blu" else ""
+        rows += f'<a class="bk" href="{u(lang,"help/"+guide)}"><b>{nm}</b><span>{G["glance_g"][guide]}</span><small>{c}</small>{extra}</a>'
+    return f'<section><h2>{G["glance_h"]}</h2><p class="sub">{G["glance_p"]}</p><div class="glance">{rows}</div></section>'
+
 def helpindex(lang):
     t = T[lang]
     paths = "".join(f'<a class="path {c if c!="mint" else ""} rv" href="{u(lang,"help/"+s)}"><span class="tag">{tag}</span><h3>{h}</h3><p>{p}</p></a>' for s,h,p,tag,c in t["paths"])
     before = "".join(f"<li>{x}</li>" for x in t["before_items"])
     body = f'''<main id="main"><div class="wrap doc"><div class="crumbs"><a href="{u(lang)}">{t['crumb_home']}</a> / {t['crumb_help']}</div>
 <h1>{t['help_h']}</h1><p class="sub">{t['help_s']}</p><div class="paths">{paths}</div>
-<section><h2>{t['before']}</h2><ul class="legal">{''.join(f"<li>{x}</li>" for x in t['before_items'])}</ul></section></div></main>'''
+{glance(lang)}<section><h2>{t['before']}</h2><ul class="legal">{''.join(f"<li>{x}</li>" for x in t['before_items'])}</ul></section></div></main>'''
     return head(lang, t["help_title"], t["help_desc"], "help") + header(lang,"help",False) + body + footer(lang)
 
+
+TINT = {"phone-number":"#246b65","bank-name":"#b8860b","account-only":"#874d5d"}
+SH = {"automation":(0.39,0.88,0.22,0.09),"message_phone":(0.075,0.30,0.50,0.055),"action":(0.045,0.22,0.91,0.07),
+      "input":(0.35,0.46,0.30,0.047),"card":(0.54,0.575,0.09,0.036)}
+# (id, title, body, visual, chips, blu); visual = ("shot", image, callout key|None) | ("contact",) | ("contains",)
+GS = {
+"en":{
+ "automation":("Open Automation","In Shortcuts, tap <b>Automation</b>, then <b>+</b>."),
+ "action":("Add JIIB’s action","Search for <b>Add from Bank SMS</b> and tap the result with the JIIB icon."),
+ "input":("Connect the message","Tap <b>Message Text</b>, then <b>Select Variable</b>, then <b>Message</b>."),
+ "save":("Save the bank’s number","In Messages, tap the number at the top of a bank text and choose <b>Add to Contacts</b>."),
+ "msg_phone":("Choose Message, set Sender","Tap <b>Message</b>, pick your saved contact as Sender, and turn on <b>Run Immediately</b>."),
+ "msg_empty":("Choose Message, leave Sender empty","Tap <b>Message</b> and turn on <b>Run Immediately</b>. Don’t pick a Sender."),
+ "contains_name":("Use “Message Contains” instead of Sender","First tap <b>Add Filter</b>, then choose <b>Message Contains</b>. Tap a word below to copy it, then paste it."),
+ "contains_acct":("Use “Message Contains” instead of Sender","First tap <b>Add Filter</b>, then choose <b>Message Contains</b>. Use the last 4 digits of your card, or a fixed word. Tap to copy."),
+ "card":("Pick your card","In JIIB’s action, tap the arrow and choose your card. The text has no bank name."),
+ "ui":{"step":"Step {n} of {total}","all":"All done","next":"Next","back":"Back","finish":"Finish","copy":"Tap to copy","copied":"Copied","empty":"Leave empty","contact":"My Bank","mobile":"mobile","addc":"Add to Contacts",
+       "done_h":"You’re all set","done_p":"Next time your bank texts you, JIIB logs it. If your phone is unlocked, a category popup appears. If it’s locked, you get a notification.",
+       "done_n":"Turn off any older automation for the same texts, so nothing is logged twice.","blu":"Install Blu Bank Automation","goto":"Other setup guides","prog":"Setup steps"},
+ "chips":{"bank-name":["بلو","برداشت"],"account-only":["1234","برداشت","مانده"]},
+ "title":{"phone-number":("Sender is a phone number","The text comes from a number, like +98 21 …"),"bank-name":("Sender is a name","The text comes from a name, like Blu Bank."),"account-only":("No bank name in the message","Only your card or account number is shown.")},
+ "glance_h":"Your bank at a glance","glance_p":"Find your bank, then follow the guide shown next to it.",
+ "glance_g":{"bank-name":"Sender is a name","account-only":"No bank name in the message"},
+ "glance_c":"Message Contains","glance_d":"last 4 digits of your account","glance_blu":"One-tap install on iOS 27",
+},
+"fa":{
+ "automation":("باز کردن Automation","در Shortcuts روی <b>Automation</b> و بعد <b>+</b> بزنید."),
+ "action":("افزودن اکشن JIIB","عبارت <b>Add from Bank SMS</b> را جست‌وجو کنید و نتیجه‌ای را بزنید که آیکون JIIB دارد."),
+ "input":("پیامک را وصل کنید","روی <b>Message Text</b> بزنید، بعد <b>Select Variable</b> و بعد <b>Message</b>."),
+ "save":("شماره بانک را ذخیره کنید","در Messages روی شماره بالای یک پیامک بانک بزنید و <b>Add to Contacts</b> را انتخاب کنید."),
+ "msg_phone":("Message را انتخاب کنید و Sender را بگذارید","روی <b>Message</b> بزنید، مخاطب ذخیره‌شده را به‌عنوان Sender انتخاب کنید و <b>Run Immediately</b> را روشن کنید."),
+ "msg_empty":("Message را انتخاب کنید و Sender را خالی بگذارید","روی <b>Message</b> بزنید و <b>Run Immediately</b> را روشن کنید. Sender را انتخاب نکنید."),
+ "contains_name":("به جای Sender از «Message Contains» استفاده کنید","اول روی <b>Add Filter</b> بزنید و بعد <b>Message Contains</b> را انتخاب کنید. روی یک کلمه بزنید تا کپی شود و آن را بچسبانید."),
+ "contains_acct":("به جای Sender از «Message Contains» استفاده کنید","اول روی <b>Add Filter</b> بزنید و بعد <b>Message Contains</b> را انتخاب کنید. ۴ رقم آخر کارت یا یک کلمه ثابت را وارد کنید. برای کپی بزنید."),
+ "card":("کارت خود را انتخاب کنید","در اکشن جیب روی فلش بزنید و کارتتان را انتخاب کنید. پیامک نام بانک ندارد."),
+ "ui":{"step":"مرحله {n} از {total}","all":"تمام شد","next":"بعدی","back":"قبلی","finish":"پایان","copy":"برای کپی زدن بزنید","copied":"کپی شد","empty":"خالی بگذارید","contact":"بانک من","mobile":"موبایل","addc":"افزودن به مخاطبین",
+       "done_h":"همه‌چیز آماده است","done_p":"دفعه بعد که بانک برایتان پیامک بفرستد، جیب آن را ثبت می‌کند. اگر گوشی باز باشد، پنجره انتخاب دسته‌بندی می‌آید. اگر قفل باشد، یک اعلان می‌گیرید.",
+       "done_n":"اتوماسیون‌های قدیمی‌ای را که برای همین پیامک‌ها ساخته‌اید خاموش کنید تا چیزی دو بار ثبت نشود.","blu":"نصب اتوماسیون بلوبانک","goto":"راهنماهای دیگر","prog":"مراحل راه‌اندازی"},
+ "chips":{"bank-name":["بلو","برداشت"],"account-only":["1234","برداشت","مانده"]},
+ "title":{"phone-number":("فرستنده یک شماره تلفن است","پیامک از یک شماره می‌آید، مثل ۰۲۱…"),"bank-name":("فرستنده یک نام است","پیامک از یک نام می‌آید، مثل «بلو بانک»."),"account-only":("نام بانک در پیامک نیست","فقط شماره کارت یا حساب شما نوشته شده است.")},
+ "glance_h":"بانک شما، یک‌نگاه","glance_p":"بانکتان را پیدا کنید و راهنمایی را که کنارش آمده دنبال کنید.",
+ "glance_g":{"bank-name":"فرستنده یک نام است","account-only":"نام بانک در پیامک نیست"},
+ "glance_c":"Message Contains","glance_d":"۴ رقم آخر حساب شما","glance_blu":"نصب یک‌ضربه‌ای در iOS 27",
+}}
+BANKS = [  # slug, en, fa, guide, contains
+ ("blu","Blu Bank","بلوبانک","bank-name","بلو"),
+ ("refah","Refah Bank","بانک رفاه","bank-name","بانک رفاه"),
+ ("khavarmianeh","Middle East Bank","بانک خاورمیانه","bank-name","بانک خاورمیانه"),
+ ("mellat","Mellat Bank","بانک ملت","account-only",None),
+ ("mehr","Mehr Iran Bank","بانک مهر ایران","account-only",None)]
+
+def fnum(lang, x):
+    x = str(x)
+    return x.translate(str.maketrans("0123456789","۰۱۲۳۴۵۶۷۸۹")) if lang=="fa" else x
+
+def gvisual(lang, vis, slug):
+    g = GS[lang]["ui"]
+    if vis[0]=="shot":
+        c = SH[vis[2]] if vis[2] else None
+        co = f'<i class="co co-{vis[2]}"></i>' if c else ""
+        return f'<div class="pframe"><div class="shot"><img src="/assets/img/sh-{vis[1]}.jpg" alt="" width="520" height="1130" loading="lazy" decoding="async">{co}</div></div>'
+    if vis[0]=="contact":
+        return f'<div class="pframe"><div class="mock mcontact"><span class="av">{ic("bank")}</span><b>{g["contact"]}</b><div class="fld"><small>{g["mobile"]}</small><span dir="ltr">+98 21 …</span></div><span class="addc">{ic("userplus")}<span>{g["addc"]}</span></span></div></div>'
+    word = GS[lang]["chips"][slug][0]
+    return (f'<div class="pframe"><div class="mock mcont" dir="ltr"><div class="wh"><b>When I receive a message where</b></div>'
+            f'<div class="dim"><span class="pl g">Sender</span> is <span class="pl g">Sender</span></div><small class="lv">{g["empty"]}</small>'
+            f'<div class="fil"><span class="pl">Message</span> contains <span class="pl">{fnum(lang,word)}</span><em>2</em></div>'
+            f'<div class="up">↑</div><div class="fil add"><span class="plus">＋</span><b>Add Filter</b><em>1</em></div></div></div>')
+
+def gsteps(lang, slug):
+    G = GS[lang]; names = G
+    shot = lambda n,c: ("shot",n,c)
+    if slug=="phone-number":
+        raw = [("save",("contact",)),("automation",shot("automation","automation")),("msg_phone",shot("message","message_phone")),("action",shot("action","action")),("input",shot("input","input"))]
+    elif slug=="bank-name":
+        raw = [("automation",shot("automation","automation")),("msg_empty",shot("message",None)),("contains_name",("contains",)),("action",shot("action","action")),("input",shot("input","input"))]
+    else:
+        raw = [("automation",shot("automation","automation")),("msg_empty",shot("message",None)),("contains_acct",("contains",)),("action",shot("action","action")),("input",shot("input","input")),("card",shot("input","card"))]
+    return raw
+
 def helppage(lang, slug):
-    t = T[lang]; h, intro, kind, shot, steps = t["g"][slug]
-    lis = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a,b in steps)
-    extra = ""
-    if slug == "bank-name":
-        extra = f'<div class="tip"><b>{t["blu_h"]}</b><br>{t["blu_p"]} <a class="kbd" href="{SHORTCUT}">{t["blu_btn"]}</a></div>'
+    t = T[lang]; G = GS[lang]; ui = G["ui"]
+    h, intro = G["title"][slug]
+    raw = gsteps(lang, slug); n = len(raw); tint = TINT[slug]
+    secs = []
+    for i,(key,vis) in enumerate(raw, 1):
+        title, body = G[key]
+        chips = ""
+        if key.startswith("contains"):
+            chips = '<div class="chips2"><small>%s</small><div>%s</div></div>' % (ui["copy"], "".join(f'<button type="button" class="cp" data-copy="{w}">{ic("copy")}<span>{fnum(lang,w)}</span></button>' for w in G["chips"][slug]))
+        blu = f'<a class="blu" href="{SHORTCUT}">{ic("sms")}<span>{ui["blu"]}</span></a>' if (key=="msg_empty" and slug=="bank-name") else ""
+        secs.append(f'<section class="gstep" id="step-{i}" data-step="{i}" tabindex="-1" aria-label="{html.escape(title)}"><div class="num">{fnum(lang,i)}</div><h2>{title}</h2><p>{body}</p>{chips}{gvisual(lang,vis,slug)}{blu}</section>')
+    store = f'<a class="btn primary" href="{STORE}">{ic("apple")}<span>{t["store"]}</span></a>'
+    secs.append(f'<section class="gstep done" id="step-{n+1}" data-step="{n+1}" tabindex="-1" aria-label="{ui["done_h"]}"><div class="okc">{ic("okay")}</div><h2>{ui["done_h"]}</h2><p>{ui["done_p"]}</p><p class="small">{ui["done_n"]}</p><div class="dact">{store}<a class="btn dark" href="{u(lang,"help")}">{ui["goto"]}</a></div></section>')
     others = "".join(f'<a class="path {c if c!="mint" else ""}" href="{u(lang,"help/"+s)}"><span class="tag">{tag}</span><h3>{hh}</h3></a>' for s,hh,p,tag,c in t["paths"] if s!=slug)
     title = f"{h} | {t['crumb_help']} | JIIB"
+    ctl = (f'<div class="gctl"><button type="button" class="gbtn back" hidden>{ic("chev")}<span>{ui["back"]}</span></button>'
+           f'<button type="button" class="gbtn next"><span>{ui["next"]}</span>{ic("chev")}</button></div>')
     body = f'''<main id="main"><div class="wrap doc"><div class="crumbs"><a href="{u(lang)}">{t['crumb_home']}</a> / <a href="{u(lang,'help')}">{t['crumb_help']}</a> / {h}</div>
 <h1>{h}</h1><p class="sub">{intro}</p>
-<div class="guide"><div><ol>{lis}</ol>{extra}<div class="tip">{t['tip']}</div><h2 class="sh">{t['done_h']}</h2><p class="sub">{t['done_p']}</p></div>
-<aside><div class="phone"><img src="/assets/img/{shot}.jpg" alt="{html.escape(h)}" loading="lazy"></div></aside></div>
-<section><h2>{t['other_guides']}</h2><div class="paths">{others}</div></section></div></main>'''
+<div class="gwrap t-{slug}" data-total="{n}" data-step="{html.escape(ui['step'])}" data-all="{ui['all']}" data-next="{ui['next']}" data-finish="{ui['finish']}" data-copied="{ui['copied']}" data-fa="{1 if lang=='fa' else 0}">
+<div class="gcard"><div class="gprog"><span class="gl" aria-live="polite">{ui['step'].replace('{n}',fnum(lang,1)).replace('{total}',fnum(lang,n))}</span><div class="gbar" role="progressbar" aria-label="{ui['prog']}" aria-valuemin="1" aria-valuemax="{n+1}" aria-valuenow="1"><i></i></div></div>
+<div class="gsteps">{"".join(secs)}</div>{ctl}</div><div class="gtoast" role="status" aria-live="polite"></div></div>
+<section><h2>{t['other_guides']}</h2><div class="paths">{others}</div></section></div></main>
+<script src="/assets/guide.js" defer></script>'''
     return head(lang, title, intro, "help/"+slug) + header(lang,"help/"+slug,False) + body + footer(lang)
 
 def write(rel, content):
