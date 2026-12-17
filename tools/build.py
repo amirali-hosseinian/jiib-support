@@ -414,6 +414,13 @@ def write_fa_extras():
 
 write_fa_extras()
 
+def write_privacy():
+    body = open(os.path.join(ROOT,"tools","privacy-body.html"),encoding="utf-8").read()
+    page = ('<main id="main"><div class="wrap doc"><div class="crumbs"><a href="/">Home</a> / Privacy</div><h1>Privacy Policy</h1><div class="legal">'
+            + body + '</div></div></main>')
+    write("privacy/index.html", head("en","Privacy Policy | JIIB","How JIIB handles your data.","privacy").replace('<link rel="alternate" hreflang="fa" href="https://jiib.site/fa/privacy/">','').replace('<link rel="alternate" hreflang="en" href="https://jiib.site/privacy/">','').replace('<link rel="canonical" href="https://jiib.site/privacy/">','<link rel="canonical" href="https://jiib.site/privacy/">') + header("en","privacy",False).replace('href="/fa/privacy/"','href="/fa/"') + page + footer("en"))
+write_privacy()
+
 for lang in ("en","fa"):
     pre = "" if lang=="en" else "fa/"
     write(pre+"index.html", home(lang))
