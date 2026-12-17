@@ -130,7 +130,9 @@ function drawFunnel(){
     if(i>0){
       const prev=steps[i-1][1]
       const drop=prev?Math.round(100*(prev-n)/prev):0
-      const d=element('div','','fdrop');d.append(element('span','−'+drop+'% drop-off'));box.append(d)
+      const d=element('div','','fdrop');if(i===steps.length-1&&n===0){d.append(element('span','SMS data starts with the next app update','soon'))}
+      else d.append(element('span','−'+drop+'% drop-off'))
+      box.append(d)
     }
     const row=element('div','','fstep')
     const track=element('div','','ftrack'),bar=element('div','','fbar')
@@ -207,7 +209,7 @@ function drawDrawer(){
   const head=document.createElement('tr')
   for(const [key,label,,cls] of COLUMNS){
     if(key==='rank'&&chosen!=='best') continue
-    const th=element('th',label,cls||'')
+    const th=element('th',label,(cls||'')+(key==='email'?' sticky':''))
     if(key===sortKey) th.setAttribute('aria-sort',sortDir>0?'ascending':'descending')
     th.onclick=()=>{sortDir=key===sortKey?-sortDir:(cls==='num'?-1:1);sortKey=key;drawDrawer()}
     head.append(th)
@@ -221,7 +223,7 @@ function drawDrawer(){
     for(const [key,,get,cls] of COLUMNS){
       if(key==='rank'&&chosen!=='best') continue
       const v=get(u)
-      const td=element('td',key==='signup_at'||key==='seen'?day(v):v==null||v===''?'—':String(v),cls||(key==='email'?'email':''))
+      const td=element('td',key==='signup_at'||key==='seen'?day(v):v==null||v===''?'—':String(v),cls||(key==='email'?'email sticky':''))
       if(key==='email') td.title=u.email||''
       tr.append(td)
     }
