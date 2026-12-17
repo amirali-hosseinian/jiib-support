@@ -40,16 +40,25 @@
 <p>Service checks measure availability now. They do not measure app crashes, background sync failures on individual phones, or email delivery.</p></details>
 </div>
 <div id="customers" hidden>
-<div id="segments"></div>
-<article id="clist" hidden>
-<div class="row chead"><div><h2 id="ctitle"></h2><p id="cdesc"></p></div><div class="ctools"><input id="csearch" type="search" placeholder="Search email or name" aria-label="Search customers"><button id="cexport">Export CSV</button></div></div>
+<div role="status" id="cerror"></div>
+<div id="cinfo" class="info" hidden>SMS data starts with the next app update. Until then, SMS and Best customers numbers stay at 0.</div>
+<div id="kpis"></div>
+<section class="csec"><h2>Where people drop off</h2><p>Share of all signups who reached each step.</p><div id="funnel"></div></section>
+<section class="csec"><h2>Needs attention</h2><div id="alerts" class="list"></div></section>
+<section class="csec"><h2>Wins</h2><div id="wins" class="list"></div></section>
+<small class="cnote">Private. Customer emails are only sent to the signed-in admin account.</small>
+</div>
+<div id="scrim" hidden></div>
+<aside id="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dtitle">
+<div class="dhead"><div><h2 id="dtitle"></h2><span id="dcount"></span></div><button id="dclose" aria-label="Close">✕</button></div>
+<div class="dbody">
+<div class="why"><b>Why it matters</b><p id="dwhy"></p></div>
+<div class="msg"><b>Suggested message</b>
+<div class="msgrow"><span class="tag">EN</span><p id="men"></p><button id="cpen" class="copy">Copy</button></div>
+<div class="msgrow"><span class="tag">FA</span><p id="mfa" dir="rtl" lang="fa"></p><button id="cpfa" class="copy">Copy</button></div></div>
+<div class="ctools"><input id="csearch" type="search" placeholder="Search email or name" aria-label="Search people"><button id="callmail">Copy all emails</button><button id="cexport">Export CSV</button></div>
 <div class="tablewrap"><table id="ctable"><thead></thead><tbody></tbody></table></div>
 <small id="ccount"></small>
-</article>
-<h2 class="cheading">Loyalty metrics</h2>
-<div id="cmetrics"></div>
-<div role="status" id="cerror"></div>
-<small class="cnote">Private. Customer emails are only sent to the signed-in admin account. Lists refresh with the Refresh button.</small>
-</div>
+</div></aside>
 <footer>JIIB · Production &nbsp; / &nbsp; Asia/Tehran <a href="https://appstoreconnect.apple.com/apps/6842415091" target="_blank" rel="noopener">App Store Connect ↗</a></footer>
 </section></main></body></html>
