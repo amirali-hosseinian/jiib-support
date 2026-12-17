@@ -154,3 +154,12 @@ html[dir=rtl] .guide li::before{content:counter(g,persian)}
 .mini .pick{font-weight:600}
 .step{display:flex;flex-direction:column}.step .mini{margin-top:auto}.step p{margin-bottom:20px}
 .guide h2.sh{font-size:24px;letter-spacing:-.02em;margin:28px 0 8px}
+
+.resetbox{margin:0 auto;max-width:540px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,44px)}
+.resetbox .mark{width:64px;height:64px;margin-bottom:12px}.resetbox h1{font-size:clamp(28px,4vw,36px);margin-bottom:12px}.resetbox p{color:var(--ink2)}
+.resetbox label{display:block;font-weight:600;font-size:15px;margin:18px 0}
+.resetbox input{display:block;width:100%;padding:14px 15px;border-radius:12px;border:1px solid #aebfbe;margin-top:6px;color:inherit;font:inherit;font-size:16px;background:#fff}
+.resetbox input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.resetbox button{width:100%;background:var(--sand);color:#2b2205;border:0;border-radius:14px;padding:14px 22px;font:inherit;font-weight:650;cursor:pointer;margin-top:4px}
+.resetbox button:disabled{opacity:.55;cursor:wait}.resetbox #error{color:#a62339;margin-top:12px}.resetbox .small{margin-top:20px;font-size:15px}.resetbox #again{display:inline-block;margin-top:14px;color:var(--teal);font-weight:650}
+.resetbox [hidden]{display:none}

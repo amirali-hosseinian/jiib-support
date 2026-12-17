@@ -210,14 +210,18 @@ T = {
  "support_title":"پشتیبانی","other_lang":"English","other_lang_code":"en",
 }}
 
+SUP = {"en":"/support/","fa":"/fa/support/"}
+RST = {"en":"/resetpassword","fa":"/fa/resetpassword"}
+
 def url(lang, path=""):
     p = T[lang]["prefix"] + "/" + path
     return p if p.endswith("/") or not path else p
 def u(lang, path=""):
     base = T[lang]["prefix"] + "/"
+    if path == "resetpassword": return T[lang]["prefix"] + "/resetpassword"
     return base + (path + "/" if path else "")
 
-def head(lang, title, desc, path, og_img="/assets/img/og.jpg"):
+def head(lang, title, desc, path, og_img="/assets/img/og.jpg", extra=""):
     t = T[lang]; other = "fa" if lang=="en" else "en"
     return f'''<!doctype html>
 <html lang="{t['lang']}" dir="{t['dir']}" class="nojs"><head>
@@ -237,7 +241,7 @@ def head(lang, title, desc, path, og_img="/assets/img/og.jpg"):
 <meta name="apple-itunes-app" content="app-id=6842415091">
 <link rel="icon" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
 <link rel="preload" href="/assets/fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script>{extra}
 </head><body>
 <a class="skip" href="#main">{'Skip to content' if lang=='en' else 'رفتن به محتوا'}</a>
 '''
@@ -259,7 +263,7 @@ def header(lang, path, home):
 def footer(lang):
     t = T[lang]
     return f'''<footer><div class="wrap"><span>{t['foot']}</span>
-<nav aria-label="Footer"><a href="{u(lang,'help')}">{t['f_help']}</a><a href="/support/">{t['f_support']}</a><a href="/privacy/">{t['f_privacy']}</a><a href="/resetpassword">{t['f_reset']}</a><a href="mailto:info@jiib.site">info@jiib.site</a></nav></div></footer>
+<nav aria-label="Footer"><a href="{u(lang,'help')}">{t['f_help']}</a><a href="{SUP[lang]}">{t['f_support']}</a><a href="/privacy/">{t['f_privacy']}</a><a href="{RST[lang]}">{t['f_reset']}</a><a href="mailto:info@jiib.site">info@jiib.site</a></nav></div></footer>
 </body></html>
 '''
 
@@ -301,7 +305,7 @@ def home(lang):
     banks = f'<section id="banks"><div class="wrap"><div class="banks rv"><div><h2>{t["banks_h"]}</h2><p class="sub">{t["banks_s"]}</p></div><div><div class="chips">{chips}</div><small>{t["banks_note"]}</small></div></div></div></section>'
     pc = "".join(f'<div class="card rv"><div class="ic">{ic(k)}</div><h3>{h}</h3><p>{p}</p></div>' for k,h,p in t["priv"])
     priv = f'<section id="privacy"><div class="wrap"><div class="head rv"><h2>{t["priv_h"]}</h2></div><div class="priv">{pc}</div><p class="note rv">{t["priv_link"].format(privacy="/privacy/")}</p></div></section>'
-    faqs = "".join(f'<details class="rv"><summary>{q}</summary><p>{a.format(help=u(lang,"help"),support="/support/")}</p></details>' for q,a in t["faq"])
+    faqs = "".join(f'<details class="rv"><summary>{q}</summary><p>{a.format(help=u(lang,"help"),support=SUP[lang])}</p></details>' for q,a in t["faq"])
     faq = f'<section id="faq"><div class="wrap"><div class="head rv"><h2>{t["faq_h"]}</h2></div><div class="faq">{faqs}</div></div></section>'
     band = f'<div class="wrap"><div class="band rv"><div><h2>{t["band_h"]}</h2><p>{t["band_p"]}</p></div>{store_btn(lang)}</div></div></main>'
     ld = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"JIIB","operatingSystem":"iOS","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://apps.apple.com/app/id6842415091","inLanguage":["en","fa"]}</script>'''
@@ -335,6 +339,32 @@ def write(rel, content):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p,"w",encoding="utf-8").write(content)
 
+
+FA_SUPPORT = """<main id="main"><div class="wrap doc"><div class="crumbs"><a href="/fa/">خانه</a> / پشتیبانی</div>
+<h1>پشتیبانی</h1>
+<div class="legal"><p>دربارهٔ جیب سؤال یا پیشنهادی دارید؟ به <a href="mailto:info@jiib.site">info@jiib.site</a> ایمیل بزنید. برای گزارش مشکل، نسخهٔ iOS و نسخهٔ جیب و آنچه رخ داده را بنویسید. رمز عبور، پیوندهای بازیابی، شمارهٔ کارت و اطلاعات مالی‌تان را برای کسی نفرستید.</p>
+<h2>راه‌اندازی ثبت خودکار</h2><p>برای ثبت خودکار پیامک بانک، <a href="/fa/help/">راهنمای راه‌اندازی</a> را ببینید.</p>
+<h2>ورود به حساب</h2><p>با نام کاربری یا ایمیل و رمز عبور جیب وارد شوید. اگر رمز عبورتان را فراموش کرده‌اید، با ایمیل ثبت‌شده <a href="/fa/resetpassword">پیوند بازیابی درخواست کنید</a>.</p>
+<h2>حذف حساب</h2><p>در جیب به تنظیمات ← حساب ← حذف حساب بروید و تأیید کنید. حساب و اطلاعات شخصی مرتبط با آن حذف می‌شود. ورودی‌های گروه‌های مشترک ممکن است برای دیگر اعضای گروه باقی بماند. اگر نمی‌توانید وارد شوید، به پشتیبانی ایمیل بزنید.</p></div></div></main>"""
+
+FA_RESET = """<main id="main"><div class="wrap doc"><article class="resetbox">
+<img src="/assets/img/ginkgo.png" class="mark" alt="" width="64" height="64"><h1 id="title">بازیابی رمز عبور</h1>
+<p id="message" aria-live="polite">نشانی ایمیلی را که برای جیب استفاده می‌کنید وارد کنید. پیوند را در همین مرورگر و روی همین دستگاه باز کنید.</p>
+<noscript>برای بازیابی رمز عبور، جاوااسکریپت را فعال کنید.</noscript>
+<form id="request" hidden><label>نشانی ایمیل<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com" dir="ltr"></label><button>ارسال پیوند بازیابی</button></form>
+<form id="change" hidden><label>رمز عبور جدید<input type="password" name="password" autocomplete="new-password" minlength="6" required placeholder="دست‌کم ۶ نویسه"></label>
+<label>تکرار رمز عبور جدید<input type="password" name="confirm" autocomplete="new-password" required></label><button>به‌روزرسانی رمز عبور</button></form>
+<p id="error" role="alert"></p>
+<a hidden id="again" href="/fa/resetpassword">درخواست پیوند جدید</a>
+<p class="small">کمک می‌خواهید؟ <a href="/fa/support/">با پشتیبانی تماس بگیرید</a></p></article></div></main>
+<script src="/public-config.js"></script><script src="/reset.js"></script>"""
+
+def write_fa_extras():
+    write("fa/support/index.html", head("fa","پشتیبانی | جیب","پشتیبانی جیب: ورود، بازیابی رمز عبور، حذف حساب و تماس با ما.","support") + header("fa","support",False) + FA_SUPPORT + footer("fa"))
+    write("fa/resetpassword.html", head("fa","بازیابی رمز عبور | جیب","","resetpassword", extra='<meta name="robots" content="noindex">') + header("fa","resetpassword",False) + FA_RESET + footer("fa"))
+
+write_fa_extras()
+
 for lang in ("en","fa"):
     pre = "" if lang=="en" else "fa/"
     write(pre+"index.html", home(lang))
@@ -350,7 +380,7 @@ sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps
 for lang in ("en","fa"):
     for path in ["", "help", "help/phone-number", "help/bank-name", "help/account-only"]:
         sm += f'<url><loc>{SITE}{u(lang,path)}</loc><xhtml:link rel="alternate" hreflang="en" href="{SITE}{u("en",path)}"/><xhtml:link rel="alternate" hreflang="fa" href="{SITE}{u("fa",path)}"/></url>\n'
-sm += '<url><loc>https://jiib.site/support/</loc></url><url><loc>https://jiib.site/privacy/</loc></url>\n</urlset>\n'
+sm += '<url><loc>https://jiib.site/fa/support/</loc></url><url><loc>https://jiib.site/support/</loc></url><url><loc>https://jiib.site/privacy/</loc></url>\n</urlset>\n'
 write("sitemap.xml", sm)
-write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /health\nDisallow: /resetpassword\nSitemap: https://jiib.site/sitemap.xml\n")
+write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /health\nDisallow: /resetpassword\nDisallow: /fa/resetpassword\nSitemap: https://jiib.site/sitemap.xml\n")
 print("built")
