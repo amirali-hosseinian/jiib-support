@@ -42,9 +42,10 @@ T = {
           ("A Shortcut passes it to JIIB","A one-time Shortcuts automation watches for texts from your bank and hands the message to JIIB. Nothing else is read."),
           ("JIIB logs it. You pick a category","Amount, type, card and balance are filled in for you. Your phone is unlocked? A category popup appears. Locked? It saves, then notifies you.")],
  "how_note":'Not sure which setup fits your bank? <a href="{help}">Open the setup guides</a>.',
- "sample_sms":["برداشت ۸۵۰٬۰۰۰ ریال","مانده ۲٬۴۰۰٬۰۰۰ ریال"],
+ "sms_from":"Blu Bank","sample_sms":["برداشت ۸۵۰٬۰۰۰ ریال","کارت ۴۱۲۷","مانده ۲٬۴۰۰٬۰۰۰ ریال"],
  "cats":["Food","Transport","Bills","Shopping"],
- "pill1":"Add from Bank SMS","pill3":"−85,000 T saved",
+ "m2":["When I receive a message from","Blu Bank","Run Immediately","Add from Bank SMS"],
+ "m3":["Expense","−85,000 T","Blu card · Balance 240,000 T","Pick a category"],
  "show_h":"A calm, clear look at your money","show_s":"Real screens from the app.",
  "shots":[("01-dashboard","Summary","Balance, month totals and recent activity at a glance."),
           ("16-category-popup","Category popup","Appears the moment a bank SMS arrives."),
@@ -134,9 +135,10 @@ T = {
           ("Shortcuts پیامک را به جیب می‌دهد","یک اتوماسیون که فقط یک بار می‌سازید، منتظر پیامک بانک شما می‌ماند و متن آن را به جیب می‌دهد. هیچ پیامک دیگری خوانده نمی‌شود."),
           ("جیب ثبت می‌کند، شما دسته‌بندی می‌کنید","مبلغ، نوع تراکنش، کارت و مانده خودکار پر می‌شود. گوشی باز است؟ پنجرهٔ دسته‌بندی نشان داده می‌شود. قفل است؟ ثبت می‌شود و اعلان می‌گیرید.")],
  "how_note":'نمی‌دانید کدام روش به بانک شما می‌خورد؟ <a href="{help}">راهنمای راه‌اندازی</a> را ببینید.',
- "sample_sms":["برداشت ۸۵۰٬۰۰۰ ریال","مانده ۲٬۴۰۰٬۰۰۰ ریال"],
+ "sms_from":"بلو بانک","sample_sms":["برداشت ۸۵۰٬۰۰۰ ریال","کارت ۴۱۲۷","مانده ۲٬۴۰۰٬۰۰۰ ریال"],
  "cats":["خوراک","حمل‌ونقل","قبوض","خرید"],
- "pill1":"Add from Bank SMS","pill3":"۸۵٬۰۰۰ تومان ثبت شد",
+ "m2":["وقتی پیامکی برسد از","بلو بانک","اجرای فوری","Add from Bank SMS"],
+ "m3":["هزینه","۸۵٬۰۰۰ تومان","کارت بلو · مانده ۲۴۰٬۰۰۰ تومان","دسته‌بندی را انتخاب کنید"],
  "show_h":"نگاهی آرام و روشن به پول شما","show_s":"صفحه‌های واقعی اپ.",
  "shots":[("01-dashboard","خلاصه","موجودی، جمع ماه و تراکنش‌های اخیر در یک نگاه."),
           ("16-category-popup","پنجرهٔ دسته‌بندی","لحظه‌ای که پیامک بانک می‌رسد باز می‌شود."),
@@ -286,9 +288,9 @@ def home(lang):
     cats = "".join(f"<span>{c}</span>" for c in t["cats"])
     how = f'''<section id="how"><div class="wrap"><div class="head rv"><div class="kicker">{t['how_k']}</div><h2>{t['how_h']}</h2><p class="sub">{t['how_s']}</p></div>
 <div class="steps">
-<div class="step rv"><div class="n">{'۱' if lang=='fa' else '1'}</div><h3>{s[0][0]}</h3><p>{s[0][1]}</p><div class="mini m1"><div class="bubble">{t['sample_sms'][0]}<br>{t['sample_sms'][1]}</div></div></div>
-<div class="step rv"><div class="n">{'۲' if lang=='fa' else '2'}</div><h3>{s[1][0]}</h3><p>{s[1][1]}</p><div class="mini m2"><span class="pill"><i></i>{t['pill1']}</span></div></div>
-<div class="step rv"><div class="n">{'۳' if lang=='fa' else '3'}</div><h3>{s[2][0]}</h3><p>{s[2][1]}</p><div class="mini m3"><span class="pill"><i></i>{t['pill3']}</span><div class="cats">{cats}</div></div></div>
+<div class="step rv"><div class="n">{'۱' if lang=='fa' else '1'}</div><h3>{s[0][0]}</h3><p>{s[0][1]}</p><div class="mini m1"><div class="from">{t['sms_from']}</div><div class="bubble">{t['sample_sms'][0]}<br>{t['sample_sms'][1]}<br>{t['sample_sms'][2]}</div></div></div>
+<div class="step rv"><div class="n">{'۲' if lang=='fa' else '2'}</div><h3>{s[1][0]}</h3><p>{s[1][1]}</p><div class="mini m2"><div class="row">{t['m2'][0]}</div><div class="row"><span class="tagx">{t['m2'][1]}</span></div><div class="row sw"><span>{t['m2'][2]}</span><i class="tog"></i></div><span class="pill"><i></i>{t['m2'][3]}</span></div></div>
+<div class="step rv"><div class="n">{'۳' if lang=='fa' else '3'}</div><h3>{s[2][0]}</h3><p>{s[2][1]}</p><div class="mini m3"><div class="tx"><span class="amt"><small>{t['m3'][0]}</small><b>{t['m3'][1]}</b></span><small>{t['m3'][2]}</small></div><small class="pick">{t['m3'][3]}</small><div class="cats">{cats}</div></div></div>
 </div><p class="note rv">{t['how_note'].format(help=u(lang,'help'))}</p></div></section>'''
     shots = "".join(f'<figure class="rv"><div class="phone"><img src="/assets/img/{i}.jpg" alt="{n}" loading="lazy" decoding="async"></div><figcaption>{n}<small>{d}</small></figcaption></figure>' for i,n,d in t["shots"])
     show = f'<section id="screens"><div class="wrap"><div class="head rv"><h2>{t["show_h"]}</h2><p class="sub">{t["show_s"]}</p></div><div class="show">{shots}</div></div></section>'
