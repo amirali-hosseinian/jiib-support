@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /health
+Disallow: /resetpassword
+Sitemap: https://jiib.site/sitemap.xml
