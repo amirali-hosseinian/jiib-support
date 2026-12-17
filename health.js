@@ -42,6 +42,7 @@ function logout(message=''){
   $('board').hidden=$('exit').hidden=true
   $('access').hidden=$('gate').hidden=false
   for(const id of ['metrics','plot','setup','usage','caption','summary','checks','time','notice']) $(id).replaceChildren()
+  if(window.resetCustomers) resetCustomers()
   $('error').textContent=message
   $('login').reset()
 }
@@ -179,6 +180,7 @@ async function update(){
     $('board').hidden=$('exit').hidden=false
     $('error').textContent=''
     if(!db.error)render(db.value)
+    if(window.customersOpen&&window.loadCustomers) loadCustomers()
     $('time').textContent='Data at '+clock(snapshot.at)+' Tehran'
     $('checks').replaceChildren()
     const passed=checks.filter(c=>!c.error).length

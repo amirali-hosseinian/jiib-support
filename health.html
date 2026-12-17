@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>App health · JIIB</title>
 <link rel="icon" href="/icon.png"><link rel="stylesheet" href="/health.css">
-<script defer src="/public-config.js"></script><script defer src="/health.js"></script>
+<script defer src="/public-config.js"></script><script defer src="/health.js"></script><script defer src="/customers.js"></script>
 </head><body>
 <header><div class="wrap row"><div class="brand"><img src="/icon.png" alt="">JIIB <span>App health</span></div>
 <button hidden id="exit">Sign out</button><small id="access">Private dashboard</small></div></header>
@@ -23,6 +23,8 @@
 <div class="row heading"><div><div class="micro">PRODUCTION &nbsp; / &nbsp; iOS</div><h1>App health</h1></div>
 <div class="tools"><small id="time"></small><button id="refresh">↻ &nbsp; Refresh</button></div></div>
 <div role="status" id="notice"></div>
+<nav class="views" aria-label="Dashboard sections"><button data-view="overview" aria-pressed="true">Overview</button><button data-view="customers" aria-pressed="false">Customers</button></nav>
+<div id="overview">
 <div id="metrics"></div>
 <div class="grid">
 <article><div class="row"><h2>Daily activity</h2><div id="ranges"><button data-days="7" aria-pressed="true">7D</button><button data-days="14">14D</button><button data-days="30">30D</button></div></div>
@@ -36,5 +38,18 @@
 <p>Active users are distinct account owners with at least one synced, non-recurring transaction created in the period. SMS imports count. Opening JIIB or signing in alone does not count. An owner with multiple environments counts once.</p>
 <p>Periods use Tehran calendar days including today. Today is incomplete. Charts use creation time, so deleted records, sync delays and changes to existing accounts can affect history. Signups include test accounts. Transaction totals include recurring entries.</p>
 <p>Service checks measure availability now. They do not measure app crashes, background sync failures on individual phones, or email delivery.</p></details>
+</div>
+<div id="customers" hidden>
+<div id="segments"></div>
+<article id="clist" hidden>
+<div class="row chead"><div><h2 id="ctitle"></h2><p id="cdesc"></p></div><div class="ctools"><input id="csearch" type="search" placeholder="Search email or name" aria-label="Search customers"><button id="cexport">Export CSV</button></div></div>
+<div class="tablewrap"><table id="ctable"><thead></thead><tbody></tbody></table></div>
+<small id="ccount"></small>
+</article>
+<h2 class="cheading">Loyalty metrics</h2>
+<div id="cmetrics"></div>
+<div role="status" id="cerror"></div>
+<small class="cnote">Private. Customer emails are only sent to the signed-in admin account. Lists refresh with the Refresh button.</small>
+</div>
 <footer>JIIB · Production &nbsp; / &nbsp; Asia/Tehran <a href="https://appstoreconnect.apple.com/apps/6842415091" target="_blank" rel="noopener">App Store Connect ↗</a></footer>
 </section></main></body></html>
