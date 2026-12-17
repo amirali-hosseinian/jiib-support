@@ -153,3 +153,4 @@ html[dir=rtl] .guide li::before{content:counter(g,persian)}
 .mini .amt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.mini .amt small{font-size:13px;font-weight:600}.mini .amt b{font-size:19px;color:#874d5d}
 .mini .pick{font-weight:600}
 .step{display:flex;flex-direction:column}.step .mini{margin-top:auto}.step p{margin-bottom:20px}
+.guide h2.sh{font-size:24px;letter-spacing:-.02em;margin:28px 0 8px}

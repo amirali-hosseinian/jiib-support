@@ -31,12 +31,12 @@ T = {
  "home_title":"JIIB: your bank SMS, logged automatically (iPhone expense tracker)",
  "home_desc":"JIIB logs every bank SMS as an expense or income on your iPhone automatically. Budgets, shared expenses, widget, Jalali dates and Toman, in English and Persian. Free on the App Store.",
  "eyebrow":"Personal finance for iPhone",
- "h1":"Your bank texts you. <em>JIIB logs it.</em>",
+ "h1":"Your bank texts you. <em>JIIB logs it</em>",
  "lead":"Every bank SMS becomes an expense or income in JIIB, automatically. No typing, no forgotten purchases. Just pick a category.",
  "meta":["Free, no subscription","Persian &amp; English","Jalali calendar &amp; Toman"],
  "see":"See how it works",
  "toast_t":"Blu Bank · −850,000 T","toast_s":"Pick a category to finish",
- "how_k":"How it works","how_h":"Set it up once. After that, it just works.",
+ "how_k":"How it works","how_h":"Set it up once. After that, it just works",
  "how_s":"iOS can’t read your texts on its own, so JIIB uses a tiny Shortcuts automation that you create one time per bank. It takes about two minutes.",
  "steps":[("Your bank sends an SMS","Pay with your card as usual. Your bank sends its normal text with the amount and balance."),
           ("A Shortcut passes it to JIIB","A one-time Shortcuts automation watches for texts from your bank and hands the message to JIIB. Nothing else is read."),
@@ -46,12 +46,12 @@ T = {
  "cats":["Food","Transport","Bills","Shopping"],
  "m2":["When I receive a message from","Blu Bank","Run Immediately","Add from Bank SMS"],
  "m3":["Expense","−85,000 T","Blu card · Balance 240,000 T","Pick a category"],
- "show_h":"A calm, clear look at your money","show_s":"Real screens from the app.",
+ "show_h":"A calm, clear look at your money",
  "shots":[("01-dashboard","Summary","Balance, month totals and recent activity at a glance."),
           ("16-category-popup","Category popup","Appears the moment a bank SMS arrives."),
           ("12-budgets","Budgets","Monthly or per category. See what’s left."),
           ("11-bank-sms-status","Bank SMS status","Test a sample SMS before the real one arrives.")],
- "feat_k":"Features","feat_h":"Everything you need. Nothing you don’t.",
+ "feat_k":"Features","feat_h":"Everything you need. Nothing you don’t",
  "feats":[("sms","Automatic SMS logging","Bank texts become transactions with amount, card and balance. Supports Persian and English digits, deposits and withdrawals.","big"),
           ("bud","Budgets","Set a monthly total or per category and watch the bar fill.",""),
           ("cam","Receipts","Attach a photo to any transaction.",""),
@@ -68,7 +68,7 @@ T = {
  "banks_note":"Tested with real SMS from these banks. Don’t see yours? Many others use similar wording and work too. Send us a sample at <a href=\"mailto:info@jiib.site\">info@jiib.site</a> and we’ll add it.",
  "priv_k":"Privacy","priv_h":"Your money, your business",
  "priv":[("eye","Only the SMS you choose","The automation runs only for the bank you set up. JIIB never reads your other messages."),
-         ("cloud","Synced securely","Your records sync through our Supabase backend so you can sign in on a new phone. Never sold, never shared."),
+         ("cloud","Synced securely","Your records sync through our secure database so you can sign in on a new phone. Never sold, never shared."),
          ("lock","You can leave any time","Delete your account from Settings → Account and your personal records go with it.")],
  "priv_link":'Read the full <a href="{privacy}">privacy policy</a>.',
  "faq_k":"FAQ","faq_h":"Questions people ask",
@@ -124,12 +124,12 @@ T = {
  "home_title":"جیب | ثبت خودکار هزینه از پیامک بانک (اپ مدیریت مالی آیفون)",
  "home_desc":"جیب هر پیامک بانکی را روی آیفون به‌صورت خودکار به‌عنوان هزینه یا درآمد ثبت می‌کند. بودجه، دنگ، ویجت، تاریخ شمسی و تومان. فارسی و انگلیسی. رایگان در اپ‌استور.",
  "eyebrow":"مدیریت مالی شخصی برای آیفون",
- "h1":"بانک پیامک می‌دهد، <em>جیب ثبت می‌کند.</em>",
+ "h1":"بانک پیامک می‌دهد، <em>جیب ثبت می‌کند</em>",
  "lead":"هر پیامک بانکی خودش در جیب به یک هزینه یا درآمد تبدیل می‌شود. بدون تایپ، بدون خرج فراموش‌شده. فقط دسته‌بندی را انتخاب کنید.",
  "meta":["رایگان، بدون اشتراک","فارسی و انگلیسی","تقویم شمسی و تومان"],
  "see":"ببینید چطور کار می‌کند",
  "toast_t":"بلو · خرج ۸۵۰٬۰۰۰ تومان","toast_s":"برای تکمیل، دسته‌بندی را انتخاب کنید",
- "how_k":"چطور کار می‌کند","how_h":"یک بار راه بیندازید، بقیه‌اش خودکار است.",
+ "how_k":"چطور کار می‌کند","how_h":"یک بار راه بیندازید، بقیه‌اش خودکار است",
  "how_s":"آیفون به‌تنهایی اجازهٔ خواندن پیامک‌ها را به اپ‌ها نمی‌دهد. برای همین جیب از یک اتوماسیون کوچک در برنامهٔ Shortcuts استفاده می‌کند که برای هر بانک فقط یک بار می‌سازید. حدود دو دقیقه طول می‌کشد.",
  "steps":[("بانک پیامک می‌فرستد","مثل همیشه با کارت پرداخت می‌کنید و بانک پیامک معمولی را با مبلغ و مانده می‌فرستد."),
           ("Shortcuts پیامک را به جیب می‌دهد","یک اتوماسیون که فقط یک بار می‌سازید، منتظر پیامک بانک شما می‌ماند و متن آن را به جیب می‌دهد. هیچ پیامک دیگری خوانده نمی‌شود."),
@@ -139,12 +139,12 @@ T = {
  "cats":["خوراک","حمل‌ونقل","قبوض","خرید"],
  "m2":["وقتی پیامکی برسد از","بلو بانک","اجرای فوری","Add from Bank SMS"],
  "m3":["هزینه","۸۵٬۰۰۰ تومان","کارت بلو · مانده ۲۴۰٬۰۰۰ تومان","دسته‌بندی را انتخاب کنید"],
- "show_h":"نگاهی آرام و روشن به پول شما","show_s":"صفحه‌های واقعی اپ.",
+ "show_h":"نگاهی آرام و روشن به پول شما",
  "shots":[("01-dashboard","خلاصه","موجودی، جمع ماه و تراکنش‌های اخیر در یک نگاه."),
           ("16-category-popup","پنجرهٔ دسته‌بندی","لحظه‌ای که پیامک بانک می‌رسد باز می‌شود."),
           ("12-budgets","بودجه‌ها","ماهانه یا برای هر دسته. ببینید چقدر مانده."),
           ("11-bank-sms-status","وضعیت پیامک بانک","پیش از پیامک واقعی، با یک نمونه امتحان کنید.")],
- "feat_k":"امکانات","feat_h":"هرچه لازم دارید. نه بیشتر.",
+ "feat_k":"امکانات","feat_h":"هرچه لازم دارید. نه بیشتر",
  "feats":[("sms","ثبت خودکار از پیامک","پیامک بانک با مبلغ، کارت و مانده تبدیل به تراکنش می‌شود. ارقام فارسی و انگلیسی، واریز و برداشت پشتیبانی می‌شود.","big"),
           ("bud","بودجه","بودجهٔ ماهانه یا برای هر دسته بگذارید و پر شدن نوار را ببینید.",""),
           ("cam","رسید","به هر تراکنش یک عکس پیوست کنید.",""),
@@ -161,7 +161,7 @@ T = {
  "banks_note":"با پیامک واقعی همین بانک‌ها آزمایش شده است. بانک شما نیست؟ بسیاری از بانک‌ها قالب مشابهی دارند و جواب می‌دهند. یک نمونه به <a href=\"mailto:info@jiib.site\">info@jiib.site</a> بفرستید تا اضافه کنیم.",
  "priv_k":"حریم خصوصی","priv_h":"پول شما، موضوع خصوصی شماست",
  "priv":[("eye","فقط پیامکی که خودتان انتخاب می‌کنید","اتوماسیون فقط برای بانکی که راه انداخته‌اید کار می‌کند. جیب پیامک‌های دیگر شما را نمی‌خواند."),
-         ("cloud","همگام‌سازی امن","اطلاعات شما از طریق Supabase همگام می‌شود تا روی گوشی جدید هم وارد شوید. هرگز فروخته یا به اشتراک گذاشته نمی‌شود."),
+         ("cloud","همگام‌سازی امن","اطلاعات شما از طریق پایگاه داده‌مان همگام می‌شود تا روی گوشی جدید هم وارد شوید. هرگز فروخته یا به اشتراک گذاشته نمی‌شود."),
          ("lock","هر وقت خواستید بروید","از تنظیمات ← حساب، حسابتان را حذف کنید تا اطلاعات شخصی‌تان هم پاک شود.")],
  "priv_link":'<a href="{privacy}">سیاست حریم خصوصی</a> را کامل بخوانید (انگلیسی).',
  "faq_k":"پرسش‌ها","faq_h":"سؤال‌هایی که زیاد می‌پرسند",
@@ -287,22 +287,22 @@ def home(lang):
 </div></section></div>'''
     s = t["steps"]
     cats = "".join(f"<span>{c}</span>" for c in t["cats"])
-    how = f'''<section id="how"><div class="wrap"><div class="head rv"><div class="kicker">{t['how_k']}</div><h2>{t['how_h']}</h2><p class="sub">{t['how_s']}</p></div>
+    how = f'''<section id="how"><div class="wrap"><div class="head rv"><h2>{t['how_h']}</h2><p class="sub">{t['how_s']}</p></div>
 <div class="steps">
 <div class="step rv"><div class="n">{'۱' if lang=='fa' else '1'}</div><h3>{s[0][0]}</h3><p>{s[0][1]}</p><div class="mini m1"><div class="from">{t['sms_from']}</div><div class="bubble">{t['sample_sms'][0]}<br>{t['sample_sms'][1]}<br>{t['sample_sms'][2]}</div></div></div>
 <div class="step rv"><div class="n">{'۲' if lang=='fa' else '2'}</div><h3>{s[1][0]}</h3><p>{s[1][1]}</p><div class="mini m2"><div class="row">{t['m2'][0]}</div><div class="row"><span class="tagx">{t['m2'][1]}</span></div><div class="row sw"><span>{t['m2'][2]}</span><i class="tog"></i></div><span class="pill"><i></i>{t['m2'][3]}</span></div></div>
 <div class="step rv"><div class="n">{'۳' if lang=='fa' else '3'}</div><h3>{s[2][0]}</h3><p>{s[2][1]}</p><div class="mini m3"><div class="tx"><span class="amt"><small>{t['m3'][0]}</small><b>{t['m3'][1]}</b></span><small>{t['m3'][2]}</small></div><small class="pick">{t['m3'][3]}</small><div class="cats">{cats}</div></div></div>
 </div><p class="note rv">{t['how_note'].format(help=u(lang,'help'))}</p></div></section>'''
     shots = "".join(f'<figure class="rv"><div class="phone"><img src="/assets/img/{("" if lang=="fa" else "en-")+i}.jpg" alt="{n}" loading="lazy" decoding="async"></div><figcaption>{n}<small>{d}</small></figcaption></figure>' for i,n,d in t["shots"])
-    show = f'<section id="screens"><div class="wrap"><div class="head rv"><h2>{t["show_h"]}</h2><p class="sub">{t["show_s"]}</p></div><div class="show">{shots}</div></div></section>'
+    show = f'<section id="screens"><div class="wrap"><div class="head rv"><h2>{t["show_h"]}</h2></div><div class="show">{shots}</div></div></section>'
     cards = "".join(f'<div class="card {c} rv"><div class="ic">{ic(k)}</div><h3>{h}</h3><p>{p}</p></div>' for k,h,p,c in t["feats"])
-    feats = f'<section id="features"><div class="wrap"><div class="head rv"><div class="kicker">{t["feat_k"]}</div><h2>{t["feat_h"]}</h2></div><div class="grid">{cards}</div></div></section>'
+    feats = f'<section id="features"><div class="wrap"><div class="head rv"><h2>{t["feat_h"]}</h2></div><div class="grid">{cards}</div></div></section>'
     chips = "".join(f'<span class="chip">{b}</span>' for b in t["banks"])
-    banks = f'<section id="banks"><div class="wrap"><div class="banks rv"><div><div class="kicker">{t["banks_k"]}</div><h2>{t["banks_h"]}</h2><p class="sub">{t["banks_s"]}</p></div><div><div class="chips">{chips}</div><small>{t["banks_note"]}</small></div></div></div></section>'
+    banks = f'<section id="banks"><div class="wrap"><div class="banks rv"><div><h2>{t["banks_h"]}</h2><p class="sub">{t["banks_s"]}</p></div><div><div class="chips">{chips}</div><small>{t["banks_note"]}</small></div></div></div></section>'
     pc = "".join(f'<div class="card rv"><div class="ic">{ic(k)}</div><h3>{h}</h3><p>{p}</p></div>' for k,h,p in t["priv"])
-    priv = f'<section id="privacy"><div class="wrap"><div class="head rv"><div class="kicker">{t["priv_k"]}</div><h2>{t["priv_h"]}</h2></div><div class="priv">{pc}</div><p class="note rv">{t["priv_link"].format(privacy="/privacy/")}</p></div></section>'
+    priv = f'<section id="privacy"><div class="wrap"><div class="head rv"><h2>{t["priv_h"]}</h2></div><div class="priv">{pc}</div><p class="note rv">{t["priv_link"].format(privacy="/privacy/")}</p></div></section>'
     faqs = "".join(f'<details class="rv"><summary>{q}</summary><p>{a.format(help=u(lang,"help"),support="/support/")}</p></details>' for q,a in t["faq"])
-    faq = f'<section id="faq"><div class="wrap"><div class="head rv"><div class="kicker">{t["faq_k"]}</div><h2>{t["faq_h"]}</h2></div><div class="faq">{faqs}</div></div></section>'
+    faq = f'<section id="faq"><div class="wrap"><div class="head rv"><h2>{t["faq_h"]}</h2></div><div class="faq">{faqs}</div></div></section>'
     band = f'<div class="wrap"><div class="band rv"><div><h2>{t["band_h"]}</h2><p>{t["band_p"]}</p></div>{store_btn(lang)}</div></div></main>'
     ld = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"JIIB","operatingSystem":"iOS","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://apps.apple.com/app/id6842415091","inLanguage":["en","fa"]}</script>'''
     return head(lang, t["home_title"], t["home_desc"], "") .replace("</head>", ld+"</head>") + header(lang,"",True) + hero + how + show + feats + banks + priv + faq + band + footer(lang)
@@ -326,7 +326,7 @@ def helppage(lang, slug):
     title = f"{h} | {t['crumb_help']} | JIIB"
     body = f'''<main id="main"><div class="wrap doc"><div class="crumbs"><a href="{u(lang)}">{t['crumb_home']}</a> / <a href="{u(lang,'help')}">{t['crumb_help']}</a> / {h}</div>
 <h1>{h}</h1><p class="sub">{intro}</p>
-<div class="guide"><div><ol>{lis}</ol>{extra}<div class="tip">{t['tip']}</div><h2 class="kicker kk">{t['done_h']}</h2><p class="sub">{t['done_p']}</p></div>
+<div class="guide"><div><ol>{lis}</ol>{extra}<div class="tip">{t['tip']}</div><h2 class="sh">{t['done_h']}</h2><p class="sub">{t['done_p']}</p></div>
 <aside><div class="phone"><img src="/assets/img/{shot}.jpg" alt="{html.escape(h)}" loading="lazy"></div></aside></div>
 <section><h2>{t['other_guides']}</h2><div class="paths">{others}</div></section></div></main>'''
     return head(lang, title, intro, "help/"+slug) + header(lang,"help/"+slug,False) + body + footer(lang)
