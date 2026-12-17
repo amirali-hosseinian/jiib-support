@@ -161,5 +161,5 @@ html[dir=rtl] .guide li::before{content:counter(g,persian)}
 .resetbox input{display:block;width:100%;padding:14px 15px;border-radius:12px;border:1px solid #aebfbe;margin-top:6px;color:inherit;font:inherit;font-size:16px;background:#fff}
 .resetbox input:focus{outline:2px solid var(--teal);outline-offset:1px}
 .resetbox button{width:100%;background:var(--sand);color:#2b2205;border:0;border-radius:14px;padding:14px 22px;font:inherit;font-weight:650;cursor:pointer;margin-top:4px}
-.resetbox button:disabled{opacity:.55;cursor:wait}.resetbox #error{color:#a62339;margin-top:12px}.resetbox .small{margin-top:20px;font-size:15px}.resetbox #again{display:inline-block;margin-top:14px;color:var(--teal);font-weight:650}
+.resetbox button:disabled{opacity:.55;cursor:wait}.resetbox #error{color:#a62339;margin-top:12px}.resetbox .small{margin-top:20px;font-size:15px}.resetbox #again:not([hidden]){display:inline-block;margin-top:14px;color:var(--teal);font-weight:650}
 .resetbox [hidden]{display:none}
