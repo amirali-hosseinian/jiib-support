@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>App health · JIIB</title>
+<meta name="robots" content="noindex,nofollow"><title>JIIB · App health</title>
 <link rel="icon" href="/icon.png"><link rel="stylesheet" href="/health.css">
 <script defer src="/public-config.js"></script><script defer src="/health.js"></script><script defer src="/customers.js"></script>
 </head><body>
-<header><div class="wrap row"><div class="brand"><img src="/icon.png" alt="">JIIB <span>App health</span></div>
+<header><div class="wrap row"><div class="brand"><img src="/icon.png" alt="">JIIB <span id="crumb">App health</span></div>
 <button hidden id="exit">Sign out</button><small id="access">Private dashboard</small></div></header>
 <main class="wrap">
 <section id="gate">
@@ -20,10 +20,10 @@
 <noscript>Enable JavaScript to sign in.</noscript>
 </form></section>
 <section id="board" hidden>
-<div class="row heading"><div><div class="micro">PRODUCTION &nbsp; / &nbsp; iOS</div><h1>App health</h1></div>
+<div class="row heading"><div><div class="micro">PRODUCTION &nbsp; / &nbsp; iOS</div><h1 id="title">App health</h1></div>
 <div class="tools"><small id="time"></small><button id="refresh">↻ &nbsp; Refresh</button></div></div>
 <div role="status" id="notice"></div>
-<nav class="views" aria-label="Dashboard sections"><button data-view="overview" aria-pressed="true">Overview</button><button data-view="customers" aria-pressed="false">Customers</button></nav>
+<nav class="views" aria-label="Dashboard sections"><button data-view="overview" aria-pressed="true">Health</button><button data-view="customers" aria-pressed="false">Loyalty</button></nav>
 <div id="overview">
 <div id="metrics"></div>
 <div class="grid">

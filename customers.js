@@ -60,12 +60,22 @@ function resetCustomers(){
   $('ctable').tHead.replaceChildren();$('ctable').tBodies[0].replaceChildren()
   $('csearch').value=''
   closeDrawer()
-  showView('overview')
+  showView('overview',false)
 }
 window.resetCustomers=resetCustomers
 
-function showView(name){
-  window.customersOpen=name==='customers'
+const TITLES={overview:'App health',customers:'Loyalty'}
+// Which tab is open lives in the URL (/health#loyalty) so a refresh stays on the same tab.
+function applyHash(){showView(location.hash==='#loyalty'?'customers':'overview',false)}
+window.applyHash=applyHash
+window.addEventListener('hashchange',applyHash)
+function showView(name,writeHash=true){
+  if(writeHash){
+    const hash=name==='customers'?'#loyalty':''
+    if(location.hash!==hash) history.replaceState(null,'',location.pathname+location.search+hash)
+  }
+  $('title').textContent=$('crumb').textContent=TITLES[name]
+  document.title='JIIB · '+TITLES[name]
   $('overview').hidden=name!=='overview'
   $('customers').hidden=name!=='customers'
   for(const b of document.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed',String(b.dataset.view===name))

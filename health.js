@@ -178,6 +178,7 @@ async function update(){
     if(db.error&&!snapshot)return logout('Dashboard unavailable. Check your connection and try again.')
     $('gate').hidden=$('access').hidden=true
     $('board').hidden=$('exit').hidden=false
+    if(window.applyHash) applyHash()
     $('error').textContent=''
     if(!db.error)render(db.value)
     if(window.customersOpen&&window.loadCustomers) loadCustomers()
