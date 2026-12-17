@@ -18,6 +18,10 @@ ICON = {
  "card": '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
  "cloud": '<path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/>',
  "eye": '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+ "mail":'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/>',
+ "tg":'<path d="M21 4L3 11l6 2.2L18 7l-7.5 7.5V19l3-3.2L17.5 19z"/>',
+ "tip":'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.900c.6.5 1 1.100 1 1.900V16h5v-.2c0-.8.4-1.400 1-1.900A6 6 0 0 0 12 3z"/>',
+ "book":'<path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 23H20"/>',
  "chk":'<path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/>',
  "apple": '<path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.800.9-.8 0-2-.9-3.300-.9C6 7.100 4.400 8.100 3.600 9.700c-1.800 3.100-.5 7.700 1.300 10.200.9 1.200 1.900 2.600 3.300 2.500 1.300-.1 1.800-.8 3.400-.8 1.500 0 2 .8 3.400.8 1.400 0 2.300-1.200 3.200-2.500 1-1.400 1.400-2.800 1.400-2.900-.1 0-2.700-1-2.700-4.400zM13.900 5.200c.7-.9 1.200-2.100 1.100-3.300-1 0-2.300.7-3 1.600-.7.800-1.200 2-1.100 3.200 1.200.1 2.300-.6 3-1.500z" fill="currentColor" stroke="none"/>',
 }
@@ -263,7 +267,7 @@ def header(lang, path, home):
 def footer(lang):
     t = T[lang]
     return f'''<footer><div class="wrap"><span>{t['foot']}</span>
-<nav aria-label="Footer"><a href="{u(lang,'help')}">{t['f_help']}</a><a href="{SUP[lang]}">{t['f_support']}</a><a href="/privacy/">{t['f_privacy']}</a><a href="{RST[lang]}">{t['f_reset']}</a><a href="mailto:info@jiib.site">info@jiib.site</a></nav></div></footer>
+<nav aria-label="Footer"><a href="{u(lang,'help')}">{t['f_help']}</a><a href="{SUP[lang]}">{t['f_support']}</a><a href="/privacy/">{t['f_privacy']}</a><a href="{RST[lang]}">{t['f_reset']}</a><a href="https://t.me/JIIB_App" rel="noopener">Telegram</a><a href="mailto:info@jiib.site">info@jiib.site</a></nav></div></footer>
 </body></html>
 '''
 
@@ -340,12 +344,56 @@ def write(rel, content):
     open(p,"w",encoding="utf-8").write(content)
 
 
-FA_SUPPORT = """<main id="main"><div class="wrap doc"><div class="crumbs"><a href="/fa/">خانه</a> / پشتیبانی</div>
-<h1>پشتیبانی</h1>
-<div class="legal"><p>دربارهٔ جیب سؤال یا پیشنهادی دارید؟ به <a href="mailto:info@jiib.site">info@jiib.site</a> ایمیل بزنید. برای گزارش مشکل، نسخهٔ iOS و نسخهٔ جیب و آنچه رخ داده را بنویسید. رمز عبور، پیوندهای بازیابی، شمارهٔ کارت و اطلاعات مالی‌تان را برای کسی نفرستید.</p>
-<h2>راه‌اندازی ثبت خودکار</h2><p>برای ثبت خودکار پیامک بانک، <a href="/fa/help/">راهنمای راه‌اندازی</a> را ببینید.</p>
-<h2>ورود به حساب</h2><p>با نام کاربری یا ایمیل و رمز عبور جیب وارد شوید. اگر رمز عبورتان را فراموش کرده‌اید، با ایمیل ثبت‌شده <a href="/fa/resetpassword">پیوند بازیابی درخواست کنید</a>.</p>
-<h2>حذف حساب</h2><p>در جیب به تنظیمات ← حساب ← حذف حساب بروید و تأیید کنید. حساب و اطلاعات شخصی مرتبط با آن حذف می‌شود. ورودی‌های گروه‌های مشترک ممکن است برای دیگر اعضای گروه باقی بماند. اگر نمی‌توانید وارد شوید، به پشتیبانی ایمیل بزنید.</p></div></div></main>"""
+SUPPORT = {
+"en":{"title":"Support | JIIB","desc":"Get help with JIIB: email or Telegram, quick answers, setup guides and account help.",
+ "crumb":"Support","h":"How can we help?","sub":"Write to us any time. A real person reads every message.",
+ "mail_h":"Email","mail_p":"Best for bug reports and account questions.","mail_b":"Send an email","mail_s":"JIIB support",
+ "tg_h":"Telegram","tg_p":"Best for quick questions and bank SMS samples.","tg_b":"Message on Telegram",
+ "reply":"Usually within a day",
+ "tip_h":"Before you write","tip_p":"A few details help us answer faster:","tip":["Your iPhone model and iOS version","Your JIIB version","The bank name, and a masked SMS sample if it is about a bank text"],
+ "tip_n":"Never send your password, reset links, full card numbers or other private financial details.",
+ "faq_h":"Quick answers",
+ "faq":[("The bank SMS isn’t being logged","Open More → Bank SMS and paste your SMS into the sample tester to see how JIIB reads it. Then check that your Shortcuts automation is on and set to Run Immediately, that the sender matches your bank, and that the bank name on your card is written exactly as it appears in the SMS."),
+        ("My bank’s SMS has no bank name","You can still set it up. Save the sender number as a contact, or match on the last 4 digits of the card or account instead. The <a href=\"{help}\">setup guides</a> cover each case."),
+        ("Which iOS version do I need?","JIIB needs iOS 16 or later. The one-tap shortcut install needs iOS 27. On earlier versions, use the manual guide in the <a href=\"{help}\">setup guides</a>."),
+        ("Toman or Rial?","Bank texts are in rials. JIIB converts them and shows everything in Toman, with commas, like 12,000 T."),
+        ("My password reset link doesn’t work","Open the link in the same browser and on the same device where you asked for it, and use it soon after it arrives. If it still fails, <a href=\"{reset}\">request a new link</a>.")],
+ "guide_h":"Setup guides","guide_p":"Step-by-step help, with screenshots, to connect your bank’s SMS to JIIB.","guide_b":"Open the setup guides",
+ "acc_h":"Account","acc":"Forgot your password? <a href=\"{reset}\">Request a reset link</a>. To delete your account, open Settings → Account → Delete Account in JIIB and confirm. Your account and personal records are deleted, but shared group entries may remain visible to other group members. If you can’t sign in, email us."},
+"fa":{"title":"پشتیبانی | جیب","desc":"کمک برای جیب: ایمیل یا تلگرام، پاسخ سریع به سؤال‌ها، راهنمای راه‌اندازی و کمک برای حساب.",
+ "crumb":"پشتیبانی","h":"چطور می‌توانیم کمک کنیم؟","sub":"هر وقت خواستید برایمان بنویسید. هر پیام را یک آدم واقعی می‌خواند.",
+ "mail_h":"ایمیل","mail_p":"مناسب گزارش مشکل و سؤال دربارهٔ حساب.","mail_b":"ارسال ایمیل","mail_s":"پشتیبانی جیب",
+ "tg_h":"تلگرام","tg_p":"مناسب سؤال‌های سریع و نمونهٔ پیامک بانک.","tg_b":"پیام در تلگرام",
+ "reply":"معمولاً ظرف یک روز",
+ "tip_h":"قبل از نوشتن","tip_p":"این چند مورد کمک می‌کند سریع‌تر جواب بدهیم:","tip":["مدل آیفون و نسخهٔ iOS","نسخهٔ جیب","نام بانک، و اگر مشکل مربوط به پیامک بانک است، یک نمونه پیامک با اعداد پوشانده‌شده"],
+ "tip_n":"هرگز رمز عبور، پیوند بازیابی، شمارهٔ کامل کارت یا اطلاعات مالی خصوصی‌تان را نفرستید.",
+ "faq_h":"پاسخ‌های سریع",
+ "faq":[("پیامک بانک ثبت نمی‌شود","به بیشتر ← پیامک بانک بروید و پیامکتان را در بخش آزمایش نمونه بچسبانید تا ببینید جیب آن را چطور می‌خواند. بعد بررسی کنید که اتوماسیون میان‌بر روشن و روی «اجرای فوری» باشد، فرستنده با بانک‌تان بخواند و نام بانکِ کارت دقیقاً همان‌طور که در پیامک آمده نوشته شده باشد."),
+        ("پیامک بانک من نام بانک ندارد","باز هم می‌شود راه‌اندازی کرد. شمارهٔ فرستنده را در مخاطبین ذخیره کنید، یا به‌جای آن با ۴ رقم آخر کارت یا حساب تطبیق دهید. هر حالت در <a href=\"{help}\">راهنمای راه‌اندازی</a> توضیح داده شده است."),
+        ("به چه نسخه‌ای از iOS نیاز دارم؟","جیب به iOS 16 یا جدیدتر نیاز دارد. نصب یک‌ضربهٔ میان‌بر به iOS 27 نیاز دارد. در نسخه‌های قدیمی‌تر از راهنمای دستی در <a href=\"{help}\">راهنمای راه‌اندازی</a> استفاده کنید."),
+        ("تومان یا ریال؟","پیامک بانک‌ها به ریال است. جیب آن را تبدیل می‌کند و همه‌چیز را به تومان و با جداکنندهٔ هزارگان نشان می‌دهد، مثل ۱۲٬۰۰۰ تومان."),
+        ("پیوند بازیابی رمز عبور کار نمی‌کند","پیوند را در همان مرورگر و همان دستگاهی باز کنید که درخواست داده‌اید، و کمی بعد از رسیدن از آن استفاده کنید. اگر باز هم کار نکرد، <a href=\"{reset}\">پیوند تازه درخواست کنید</a>.")],
+ "guide_h":"راهنمای راه‌اندازی","guide_p":"راهنمای قدم‌به‌قدم و تصویری برای وصل کردن پیامک بانک به جیب.","guide_b":"باز کردن راهنما",
+ "acc_h":"حساب","acc":"رمز عبورتان را فراموش کرده‌اید؟ <a href=\"{reset}\">پیوند بازیابی بگیرید</a>. برای حذف حساب در جیب به تنظیمات ← حساب ← حذف حساب بروید و تأیید کنید. حساب و اطلاعات شخصی‌تان حذف می‌شود، اما ورودی‌های گروه‌های مشترک ممکن است برای دیگر اعضای گروه باقی بماند. اگر نمی‌توانید وارد شوید، به ما ایمیل بزنید."}}
+
+def supportpage(lang):
+    t = SUPPORT[lang]; home_t = "Home" if lang=="en" else "خانه"
+    fm = dict(help=u(lang,"help"), reset=RST[lang])
+    faqs = "".join(f'<details class="rv"><summary>{q}</summary><p>{a.format(**fm)}</p></details>' for q,a in t["faq"])
+    tips = "".join(f"<li>{x}</li>" for x in t["tip"])
+    return f'''<main id="main"><div class="wrap">
+<section class="shero"><div class="crumbs"><a href="{u(lang)}">{home_t}</a> / {t["crumb"]}</div><h1>{t["h"]}</h1><p>{t["sub"]}</p></section>
+<div class="contact">
+<div class="cc mail rv"><div class="ic">{ic("mail")}</div><h2>{t["mail_h"]}</h2><p class="addr" dir="ltr">info@jiib.site</p><p>{t["mail_p"]}</p><small>{t["reply"]}</small>
+<a class="btn primary" href="mailto:info@jiib.site?subject={html.escape(t["mail_s"].replace(" ","%20"))}">{ic("mail")}<span>{t["mail_b"]}</span></a></div>
+<div class="cc tg rv"><div class="ic">{ic("tg")}</div><h2>{t["tg_h"]}</h2><p class="addr" dir="ltr">@JIIB_App</p><p>{t["tg_p"]}</p><small>{t["reply"]}</small>
+<a class="btn tgbtn" href="https://t.me/JIIB_App" rel="noopener">{ic("tg")}<span>{t["tg_b"]}</span></a></div>
+</div>
+<section class="sec"><div class="head rv"><h2>{t["faq_h"]}</h2></div><div class="faq wide">{faqs}</div></section>
+<section class="sec two"><div class="tipbox rv"><div class="ic">{ic("tip")}</div><h3>{t["tip_h"]}</h3><p>{t["tip_p"]}</p><ul>{tips}</ul><p class="warn">{t["tip_n"]}</p></div>
+<div class="guidebox rv"><div class="ic">{ic("book")}</div><h3>{t["guide_h"]}</h3><p>{t["guide_p"]}</p><a class="btn primary" href="{u(lang,"help")}"><span>{t["guide_b"]}</span></a></div></section>
+<section class="sec"><div class="accbox rv"><h3>{t["acc_h"]}</h3><p>{t["acc"].format(**fm)}</p></div></section>
+</div></main>'''
 
 FA_RESET = """<main id="main"><div class="wrap doc"><article class="resetbox">
 <img src="/assets/img/ginkgo.png" class="mark" alt="" width="64" height="64"><h1 id="title">بازیابی رمز عبور</h1>
@@ -360,7 +408,8 @@ FA_RESET = """<main id="main"><div class="wrap doc"><article class="resetbox">
 <script src="/public-config.js"></script><script src="/reset.js"></script>"""
 
 def write_fa_extras():
-    write("fa/support/index.html", head("fa","پشتیبانی | جیب","پشتیبانی جیب: ورود، بازیابی رمز عبور، حذف حساب و تماس با ما.","support") + header("fa","support",False) + FA_SUPPORT + footer("fa"))
+    for lg in ("en","fa"):
+        write(("" if lg=="en" else "fa/")+"support/index.html", head(lg,SUPPORT[lg]["title"],SUPPORT[lg]["desc"],"support") + header(lg,"support",False) + supportpage(lg) + footer(lg))
     write("fa/resetpassword.html", head("fa","بازیابی رمز عبور | جیب","","resetpassword", extra='<meta name="robots" content="noindex">') + header("fa","resetpassword",False) + FA_RESET + footer("fa"))
 
 write_fa_extras()
